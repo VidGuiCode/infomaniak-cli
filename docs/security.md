@@ -99,10 +99,16 @@ config.local.yaml
 
 ## Credentials at rest
 
-Every credential file `ik` writes — the REST API token plus the mail, contacts,
-calendar, and kChat app passwords under `tokens/` — is stored as plaintext on
-disk. To limit who can read it, `ik` restricts each credential file (and the
-`tokens/` directory) to the current user when saving:
+`ik` stores every secret — the REST API token plus the mail, contacts,
+calendar, and kChat app passwords — in the OS keyring (Windows Credential
+Manager, macOS Keychain, or Linux Secret Service) through the `keyring` library.
+When a save to the keyring succeeds, `ik` deletes any older plaintext file for
+that secret.
+
+When no keyring is available (for example a headless server or a container),
+`ik` falls back to a plaintext file under `tokens/`. To limit who can read it,
+`ik` restricts each fallback file (and the `tokens/` directory) to the current
+user when saving:
 
 - **POSIX:** `chmod` to `0o600` for files and `0o700` for the `tokens/` directory.
 - **Windows:** a best-effort `icacls` call that drops inherited ACEs and grants
@@ -116,9 +122,8 @@ written and a one-line non-fatal warning is printed. Permissions are only ever
 narrowed, never widened, and are re-applied on each save so older loose files get
 tightened the next time they are written.
 
-Prefer OS keyring later if practical (a deferred decision — it would be the
-project's first runtime dependency). For now, local token files are acceptable
-because they live outside the repo and are restricted to the current user.
+The fallback files live outside the repo and are restricted to the current user.
+`ik doctor` reports which credentials are configured, never their values.
 
 ## Logging
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.6] - 2026-07-31
+## [0.3.6] - 2026-12-17
 ### Fixed
 - **Sending used SMTP-over-SSL on port 465, which is not Infomaniak's recommended submission
   transport.** The port was a literal in both send paths. Sending now uses **STARTTLS on port 587**
@@ -28,6 +28,12 @@
 ### Changed
 - **Existing profiles migrate to port 587 STARTTLS**, since none of them carry SMTP settings yet.
   Set `smtp_security: ssl` and `smtp_port: 465` on a profile to keep the previous transport.
+
+### Documentation
+- The README, `docs/security.md`, `docs/architecture.md` and `CONTRIBUTING.md` now describe secret
+  storage as it works: secrets go to the OS keyring first, and fall back to an owner-only file under
+  `tokens/` only when no keyring is available. They previously said secrets were plaintext files
+  and that keyring support was deferred.
 
 ### Notes
 - A send that times out is **never retried automatically**: if the server accepted the message but

@@ -357,7 +357,7 @@ Login state is stored in your platform's app-data folder:
 
 This directory contains your profile config and local secrets. Treat it as a secret and do not share or commit it.
 
-Credential files (your REST API token and any mail/contacts/calendar/kChat app passwords under `tokens/`) are written **owner-only** at rest on a best-effort basis — `chmod 0o600` on POSIX, or an `icacls` ACL restricted to the current user on Windows. This is defense-in-depth, **not encryption**: it limits who can read the files but does not encrypt them. If the permission step ever fails, the secret is still saved and a one-line warning is printed.
+Secrets (your REST API token and any mail/contacts/calendar/kChat app passwords) are stored in the **OS keyring** (Windows Credential Manager, macOS Keychain, or Linux Secret Service). When no keyring is available, `ik` falls back to a plaintext file under `tokens/`, written **owner-only** on a best-effort basis — `chmod 0o600` on POSIX, or an `icacls` ACL restricted to the current user on Windows. The fallback file is **not encrypted**: the permissions limit who can read it. If the permission step fails, the secret is still saved and a one-line warning is printed.
 
 `ik auth logout` removes the selected profile's main API token. `ik auth logout --all` also removes local mail, contacts, calendar, and chat secrets for that profile. `ik profile delete <name> --yes` removes the local profile and its related local secrets. None of these commands touch remote services.
 

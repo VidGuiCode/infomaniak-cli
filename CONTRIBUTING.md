@@ -33,7 +33,7 @@ Windows on every push and pull request.
   kChat post, calendar/contact create). Protected writes are a future `0.2.x`
   line with confirmation + `--dry-run`.
 - **Stdlib first.** Do not add a runtime dependency without discussing it — the
-  project intentionally has none.
+  only one is `keyring`, for secret storage.
 - **No secrets, ever.** Never commit tokens, app passwords, or real personal
   data. Tests use `IK_CONFIG_DIR` / tmp paths and injectable transports/clients;
   they must not touch your real config or hit the network.

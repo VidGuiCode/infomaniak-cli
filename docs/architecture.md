@@ -51,10 +51,11 @@ src/infomaniak_cli/
 ## Profile & credential storage
 
 Profiles live as JSON under the config dir (`config_paths.get_config_dir()`,
-overridable with `IK_CONFIG_DIR`). Secrets live under `tokens/` via the five
-stores in `auth.py`. Every credential write goes through `secure_store.secure_write`
-(POSIX `chmod 0o600`, the `tokens/` dir `0o700`; Windows best-effort `icacls`),
-best-effort and non-fatal — defense in depth, not encryption.
+overridable with `IK_CONFIG_DIR`). The five stores in `auth.py` keep secrets in
+the OS keyring first. When no keyring is available, they fall back to files under
+`tokens/`, written through `secure_store.secure_write` (POSIX `chmod 0o600`, the
+`tokens/` dir `0o700`; Windows best-effort `icacls`), best-effort and non-fatal —
+defense in depth, not encryption.
 
 ## Output & error contract
 
